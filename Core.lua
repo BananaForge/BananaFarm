@@ -9,7 +9,7 @@
 BananaFarm = {}
 local BF = BananaFarm
 
-BF.VERSION = "0.7.2"
+BF.VERSION = "0.7.3"
 BF.ICON = "Interface\\AddOns\\BananaFarm\\Icon"
 BF.CHAMP_ICON = "Interface\\AddOns\\BananaFarm\\Champions"
 BF.EVENT_BANNER = "Interface\\AddOns\\BananaFarm\\Event"

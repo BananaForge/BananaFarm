@@ -236,3 +236,6 @@ Fehler bitte im Wortlaut notieren (Chatzeilen, Lua-Fehler mit Dateiname und Zeil
 - [ ] Minimap-Symbol: Linksklick öffnet/schließt das Hauptfenster, Ziehen verschiebt es, Position bleibt nach /reload.
 - [ ] Rechtsklick-Menü: alle 5 Einträge (Hauptfenster, Leiste, Listen-Modul, Session, Einstellungen) tun das Richtige, Text wechselt (ein/aus).
 - [ ] Event-Ansicht: Banner vollständig, Infozeilen überlappen nicht, Beute "2g". Screenshot.
+
+## 0.7.3: neu zu testen
+- [ ] Mit Nampower an und BananaFarm installiert: Char normal sichtbar, Portrait und Charakterfenster nicht weiß, Item-Icons richtig? Mehrmals einloggen und /reload.

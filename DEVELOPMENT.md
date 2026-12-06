@@ -62,6 +62,11 @@ SavedVariables: `BananaFarmDB` (Felder in `Core.lua`, `BF:InitDB`).
 - **Relog-Bug Gold/h (behoben in 0.1.1, ungetestet):** Beim Laden waren Taschen und Gold noch leer. Der Snapshot war leer, die ganze Tasche zählte danach als Beute, und `t0` wurde ohne Sicherung der bisherigen Laufzeit überschrieben. Jetzt: Snapshot erst 3 s nach `PLAYER_ENTERING_WORLD`, Laufzeit wird bei `PLAYER_LOGOUT` gesichert.
 - **Roter Lua-Fehler im Chat** (`api.lua:458: GameTooltip doesn't have a "OnTooltipSetItem"`): Quelle unbekannt, vermutlich ein anderes Addon (nicht TurtleMail). Vollständigen Pfad aus der Fehlermeldung nachreichen.
 
+## Stand 0.7.3 (Hotfix)
+
+- **Weiße Charaktermodelle, falsche Item-Icons, Char nur als Schatten (gemeldet mit 0.7.2):** trat nur mit BananaFarm + Nampower auf. Einzige aktive Nampower-Nutzung war `GetItemStats` als Fallback für Händlerwerte (Prices.lua `VendorTableValue`), aufgerufen auch beim Login für Taschen- und Listen-Items. Vermutete Ursache: Zugriff auf den Item-Cache des Clients. Aufruf entfernt; Händlerwerte nur noch aus VendorData (ShaguTweaks) und beim Händler gelernt. Nicht bestätigt, bitte testen.
+- Meldungen "Nampower fehlt" bei deaktiviertem Nampower kommen nicht von BananaFarm (nur Regelfenster zeigt den Status).
+
 ## Stand 0.7.2 (ungetestet im Spiel, nur simuliert)
 
 - **Session-Autostart (Session.lua `Session:CheckZone`):** Läuft keine Session, startet sie beim Betreten von Düsterbruch (`BF.InDireMaul()` in Core.lua, Zonennamen DE/EN/FR/ES, nur in der Instanz), auch ohne Speedrun-Modul. Danach `Speedrun:CheckZone` (Lap 1). Option `sessionAutoStart` (Einstellungen, Session), Standard an.

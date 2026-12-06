@@ -15,28 +15,19 @@ BF.AH_CUT = 0.05
 -- Haendlerwert
 -- ------------------------------------------------------------
 -- Reihenfolge: beim Haendler selbst beobachtet (stimmt fuer diesen Server sicher),
--- dann die Tabelle aus ShaguTweaks, zuletzt Nampower (GetItemStats), falls vorhanden.
-local npCache = {}
+-- dann die Tabelle aus ShaguTweaks. Nampower (GetItemStats) wird bewusst NICHT benutzt:
+-- vermutlich fuehrte das in 0.7.2 zu weissen Charaktermodellen und falschen Item-Icons (Item-Cache).
 function BF:VendorValue(id)
   local v = BananaFarmDB.learned[id]
   if v and v > 0 then return v end
   return self:VendorTableValue(id)
 end
 
--- Haendlerwert laut Tabelle (ShaguTweaks) oder Nampower, ohne das beim Haendler Gelernte.
+-- Haendlerwert laut Tabelle (ShaguTweaks), ohne das beim Haendler Gelernte.
 -- Die Preispruefung vergleicht damit, was der Haendler auf OctoWoW wirklich zahlt.
 function BF:VendorTableValue(id)
   local v = BF.VendorDB and BF.VendorDB[id]
   if v and v > 0 then return v end
-  if v == nil and GetItemStats then
-    if npCache[id] == nil then
-      npCache[id] = false
-      local ok, t = pcall(GetItemStats, id)
-      if ok and type(t) == "table" and type(t.sellPrice) == "number" then npCache[id] = t.sellPrice end
-    end
-    v = npCache[id]
-    if v and v > 0 then return v end
-  end
   return nil
 end
 

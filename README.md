@@ -8,7 +8,7 @@ Lasher farming helper for Dire Maul East on OctoWoW (Vanilla 1.12 client with Su
 
 English and German, switch with `/bf lang en|de|auto`.
 
-Version 0.7.2
+Version 0.7.3
 
 ## Getting started
 
@@ -85,7 +85,7 @@ Everything else is in **Settings**. Hover over an option for an explanation.
 - Players join with a fighter name (free text or random). The overview shows fighter name, character, class, guild, value and witnesses.
 - **Witnesses:** every client in the channel records when a participant's heat starts and ends. Others pass this on when someone comes online, so the organizer does not have to be online. A heat whose claimed time is clearly shorter than what witnesses saw does not count.
 - The event ends with a winners pop-up.
-- Version 0.7.2 has no entry fee and no prize money. That part will only come after written approval from the OctoWoW team.
+- Version 0.7.3 has no entry fee and no prize money. That part will only come after written approval from the OctoWoW team.
 
 ### Wish list
 - Shift-click an item into the list, enter mob name and drop rate. BananaFarm counts your kills and shows your chance so far and how many kills are still needed.
